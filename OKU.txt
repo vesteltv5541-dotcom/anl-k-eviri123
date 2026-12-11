@@ -1,0 +1,50 @@
+ANLIK ÇEVİRİ – ANDROID (v1.1)
+=============================
+v1.1 YENİLİKLER
+- Çeviri bir kez oturunca SABİT kalır; artık sürekli kaybolup gelmez.
+- Çeviri yalnızca şu durumlarda kalkar: ekrana dokunduğunuzda (hikâye ilerleyince)
+  veya altındaki yazı gerçekten değiştiğinde. Yazı aynıysa önbellekten anında geri gelir.
+- OCR bir harfi farklı okusa bile (%85 benzerlik) çeviri yenilenmez.
+- Daktilo efektli yazılarda yazı bitene kadar beklenir, yarım cümle çevrilmez.
+- Uygulama artık sabit imzalı: sonraki güncellemeler eskisinin üstüne kurulur.
+
+Ekrandaki İngilizce yazıları okur, Türkçeye çevirir ve yazının üstüne koyar.
+Arka planda çalışır; dokunmalar alttaki uygulamaya/oyuna geçer.
+
+PC SÜRÜMÜNE GÖRE FARKLAR
+- OCR: Google ML Kit (cihaz içi, internetsiz, Windows OCR'den daha isabetli).
+- Çeviri: Google ve Edge AYNI ANDA sorulur, hangisi önce gelirse o gösterilir.
+  İnternet yoksa telefona inen ML Kit modeliyle çevrimdışı çevirir
+  (model ilk açılışta bir kere iner, ~30 MB).
+- Önbellek (6000 çeviri) ve PC'deki sözlük aynen taşındı.
+- Ekran değişmezse Android yeni kare üretmez; bu yüzden boşta neredeyse pil harcamaz.
+
+APK NASIL ELDE EDİLİR
+A) Bilgisayarsız / en kolay (GitHub):
+   1) github.com'da yeni bir depo açın, bu klasörün içeriğini yükleyin
+      (.github klasörü dahil).
+   2) "Actions" sekmesi > "APK" işi otomatik çalışır (~5 dk).
+   3) Bitince "AnlikCeviri-apk" dosyasını indirin, içindeki .apk'yı telefona kurun
+      ("bilinmeyen kaynaklara izin ver" sorulursa onaylayın).
+B) Android Studio: klasörü "Open" ile açın > Run (veya Build > Build APK).
+
+KULLANIM
+1) Uygulamayı açın, "1) ... gösterme izni" düğmesiyle izni verin.
+2) "2) Çeviriyi başlat" > çıkan ekran kaydı uyarısında "Tüm ekran"ı seçin.
+3) Oyuna/uygulamaya geçin. Bildirimdeki "Kapat/Aç" ve "Durdur" düğmeleri kısayoldur.
+
+İKİ GÖRÜNÜM MODU
+- Üstüne yaz (varsayılan): çeviri yazının tam üstüne çıkar. Android, Windows'taki
+  gibi kendi penceremizi ekran görüntüsünden gizlemeye izin vermediği için,
+  altta yazının değişip değişmediğini görmek amacıyla kutular ayarladığınız
+  aralıkta (varsayılan 1,2 sn) çok kısa bir an gizlenir; hafif bir kırpışma olabilir.
+- Panel modu: tüm çeviriler ekranın üstünde (veya altında) tek şeritte listelenir.
+  Hiç kırpışma olmaz ve en hızlı moddur; oyunlar için önerilir.
+
+NOTLAR
+- Android 12+ kuralı gereği katman en fazla %80 opak olabilir (yoksa dokunmalar
+  oyuna geçmez); bu yüzden kutular hafif şeffaftır.
+- Kendi düzeltmelerinizi app/src/main/assets/sozluk.json dosyasına ekleyip
+  APK'yı yeniden derleyin.
+- Bazı bankacılık/DRM'li uygulamalar ekran yakalamayı engeller; orada siyah görünür.
+- Android 14+ her başlatmada ekran kaydı iznini tekrar ister (sistem kuralı).
